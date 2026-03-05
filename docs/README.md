@@ -3,7 +3,7 @@
 ### 📖 Description
 The **DAO pattern** abstracts and encapsulates all access to a data source (e.g., database, file, API). It separates persistence logic from business logic, allowing developers to interact with data through a clean interface without worrying about underlying storage details.
 
-![sequence diagram](docs/mermaid-diagram-2026-03-04-204432.svg)
+![sequence diagram](/docs/mermaid-diagram-2026-03-04-204432.svg)
 
 The sequence diagram shows a layered interaction where the client requests data through the service, which delegates persistence tasks to the DAO. The DAO communicates directly with the database, executes queries, and returns results. These results are converted into domain objects before being passed back to the service, which finally delivers them to the client. This design ensures separation of concerns, making the system more modular, testable, and maintainable. It highlights the DAO’s role as a bridge between business logic and the database, enabling clean, reusable, and flexible data access.
 
