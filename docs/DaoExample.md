@@ -1,0 +1,13 @@
+# Customer Management with DAO Pattern
+
+The UML diagram represents a clear application of the Data Access Object (DAO) design pattern in a customer management system. At the center is the CustomerDao interface, which defines the contract for persistence operations such as retrieving, adding, updating, and deleting customer records. This interface is further divided into CustomerReadableDao and CustomerWritableDao, separating read and write responsibilities to improve clarity and flexibility.
+
+Two concrete implementations of this interface are shown. InMemoryCustomerDao provides a lightweight, map-based storage solution useful for testing or scenarios where a database is not required. DbCustomerDao, on the other hand, interacts with a relational database through a DataSource, executing SQL queries defined in CustomerQueries and mapping results into domain objects using CustomerMapper. Both implementations adhere to the same interface, ensuring that the application logic in App can switch between them seamlessly without modification.
+
+Supporting classes strengthen the DAO structure. Customer is the domain model encapsulating customer data. CustomerValidator enforces business rules before persistence, while CustomerSchemaSql centralizes schema creation and deletion commands. CustomerDaoException provides a consistent way to handle persistence errors. Together, these components illustrate how the DAO pattern isolates persistence logic from business logic, keeping the application modular and easier to maintain.
+
+![uml_diagram](/docs/mermaid-diagram-2026-03-05-170813.png)
+
+The benefits of this design are significant. By abstracting persistence operations behind an interface, the application gains flexibility to swap implementations without rewriting business code. This makes testing easier, as developers can use the in-memory DAO instead of a database. Centralizing queries and schema definitions also improves maintainability, while validators and mappers ensure data integrity and consistency.
+
+However, the trade-offs include added complexity, since multiple layers and utility classes must be maintained. Performance can be slightly impacted compared to direct database access, and supporting multiple implementations requires additional effort. Despite these drawbacks, the diagram demonstrates how the DAO pattern provides a clean separation of concerns, making the system adaptable, testable, and easier to evolve over time.
